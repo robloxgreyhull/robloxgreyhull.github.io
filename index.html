@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>GreyHull portfolio</title>
+<meta name="claude:search" content="Portfolio site for GreyHull, a Roblox programmer. It lists ten Roblox games with thumbnails, studios, genres, visit counts and links to play, with four featured at the top. Styled like a grey ship hull with stencil lettering and a red waterline.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Saira+Stencil+One&family=Saira+Semi+Condensed:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: one painted ship hull. Grey plating above the waterline holds the
+   name and the work; red-lead paint below the black boot stripe holds the totals. */
+:root {
+  color-scheme: dark;
+  --hull: #566067;        /* haze grey paint */
+  --plate: #3b4349;       /* darker plate for cards */
+  --seam: #454e55;        /* weld seams and borders */
+  --paint: #f1f3f2;       /* white stencil paint, main text */
+  --dim: #c3cace;         /* secondary text */
+  --lead: #96301f;        /* red lead below the waterline */
+  --boot: #14181b;        /* boot-topping stripe */
+  --signal: #ffb347;      /* signal amber for links and focus */
+  --display: "Saira Stencil One", "Impact", "Arial Narrow", sans-serif;
+  --body: "Saira Semi Condensed", "Segoe UI", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "Consolas", monospace;
+  --gutter: clamp(16px, 4vw, 56px);
+  --wide: 1180px;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--hull);
+  color: var(--paint);
+  font-family: var(--body);
+  font-size: 17px;
+  line-height: 1.5;
+}
+img { max-width: 100%; display: block; }
+a { color: var(--signal); }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--signal); outline-offset: 3px; }
+.wrap { max-width: var(--wide); margin: 0 auto; padding: 0 var(--gutter); }
+
+/* plating: faint vertical seams with a rivet row along the top */
+.plating {
+  background-image:
+    radial-gradient(circle at 12px 12px, rgba(0,0,0,.28) 0 2px, rgba(255,255,255,.10) 2.5px 3.5px, transparent 4px),
+    linear-gradient(90deg, transparent 0 calc(100% - 2px), rgba(0,0,0,.16) calc(100% - 2px));
+  background-size: 48px 24px, 288px 100%;
+  background-repeat: repeat-x, repeat;
+}
+
+/* top bar */
+.bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; padding-top: 34px; }
+.mark { font-family: var(--display); font-size: 22px; letter-spacing: .06em; color: var(--paint); text-decoration: none; }
+.bar nav { display: flex; flex-wrap: wrap; gap: 4px 8px; }
+.bar nav a { color: var(--paint); text-decoration: none; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; font-size: 14px; padding: 11px 16px; border-radius: 3px; transition: background .15s; }
+.bar nav a:hover { background: rgba(0,0,0,.22); }
+
+/* hero */
+.hero { padding: clamp(28px, 6vw, 72px) 0 clamp(28px, 5vw, 56px); display: grid; gap: 20px; }
+.hull-no { font-family: var(--mono); font-size: 14px; letter-spacing: .14em; text-transform: uppercase; color: var(--dim); }
+h1 {
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: clamp(60px, 17.5vw, 232px);
+  line-height: .86;
+  letter-spacing: .01em;
+  color: var(--paint);
+  text-shadow: 0 2px 0 rgba(0,0,0,.18);
+  overflow-wrap: anywhere;
+}
+.hero-row { display: flex; flex-wrap: wrap; align-items: center; gap: 20px 28px; }
+.porthole {
+  flex: none; width: 112px; height: 112px; border-radius: 50%;
+  background: var(--boot);
+  border: 6px solid #2a3035;
+  box-shadow: 0 0 0 3px #737d84, inset 0 0 18px rgba(0,0,0,.8);
+  overflow: hidden;
+}
+.porthole img { width: 100%; height: 100%; object-fit: cover; }
+.lede { margin: 0; max-width: 34ch; font-size: clamp(20px, 2.4vw, 27px); line-height: 1.3; font-weight: 500; text-wrap: balance; }
+.btns { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 12px; }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  min-height: 52px; padding: 12px 28px; border-radius: 3px;
+  font-weight: 700; letter-spacing: .08em; text-transform: uppercase; font-size: 15px; text-decoration: none;
+  background: var(--paint); color: #1b2126; border: 2px solid var(--paint);
+  transition: background .15s, border-color .15s, color .15s;
+}
+.btn:hover { background: var(--signal); border-color: var(--signal); }
+.btn.ghost { background: transparent; color: var(--paint); }
+.btn.ghost:hover { color: #1b2126; }
+
+/* waterline */
+.boot { height: 14px; background: var(--boot); }
+.below { background: var(--lead); padding: 26px 0 30px; }
+.totals { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 18px 32px; margin: 0; }
+.totals div { border-left: 3px solid rgba(255,255,255,.55); padding-left: 14px; }
+.totals dt { font-size: 13px; letter-spacing: .12em; text-transform: uppercase; font-weight: 600; color: #f3d9d3; }
+.totals dd { margin: 4px 0 0; font-weight: 800; font-size: clamp(36px, 5vw, 54px); line-height: 1; font-variant-numeric: tabular-nums; }
+.asof { margin: 16px 0 0; font-size: 14px; color: #f3d9d3; }
+
+/* sections */
+section { padding: clamp(40px, 7vw, 84px) 0 0; }
+h2 { margin: 0 0 6px; font-family: var(--display); font-weight: 400; font-size: clamp(34px, 5vw, 54px); line-height: 1; letter-spacing: .02em; text-transform: uppercase; text-wrap: balance; }
+.sub { margin: 0 0 28px; color: #dfe4e6; max-width: 60ch; font-size: 18px; }
+
+/* cards */
+.card { background: var(--plate); border: 1px solid var(--seam); border-radius: 4px; overflow: hidden; display: flex; flex-direction: column; min-width: 0; }
+.shot { aspect-ratio: 16 / 9; background: var(--boot); position: relative; }
+.shot img { width: 100%; height: 100%; object-fit: cover; }
+.shot.blank { display: grid; place-items: center; background: repeating-linear-gradient(135deg, #1b2024 0 14px, #23292e 14px 28px); }
+.shot.blank span { font-weight: 700; font-size: 18px; letter-spacing: .14em; color: var(--signal); text-transform: uppercase; }
+.info { padding: 22px 22px 22px; display: flex; flex-direction: column; gap: 14px; flex: 1; }
+.card h3 { margin: 0; font-size: 22px; line-height: 1.15; font-weight: 700; text-wrap: balance; }
+.meta { margin: 0; font-size: 15px; font-weight: 500; color: var(--dim); }
+.pitch { margin: 0; color: #dfe4e6; font-size: 17px; }
+.team { margin: 0; font-size: 15px; font-weight: 500; color: var(--dim); }
+.team a, .notes a, .about p a { color: var(--paint); font-weight: 600; text-underline-offset: 3px; }
+.team a:hover, .notes a:hover, .about p a:hover { color: var(--signal); }
+.notes { margin: 0; font-size: 16px; }
+.role { align-self: flex-start; font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; padding: 4px 10px; border-radius: 2px; background: var(--signal); color: #1b2126; }
+.nums { display: flex; flex-wrap: wrap; gap: 8px 28px; margin: 0; }
+.nums div { display: flex; align-items: baseline; gap: 7px; }
+.nums dd { margin: 0; font-weight: 800; font-size: 24px; line-height: 1; font-variant-numeric: tabular-nums; }
+.nums dt { order: 2; font-size: 13px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--dim); }
+.foot { margin-top: auto; padding-top: 18px; border-top: 1px solid var(--seam); display: flex; flex-direction: column; gap: 18px; }
+.play {
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+  min-height: 48px; padding: 10px 20px; border-radius: 3px;
+  font-weight: 700; letter-spacing: .08em; text-transform: uppercase; font-size: 14px; text-decoration: none;
+  color: var(--paint); border: 2px solid #7d878e;
+  transition: background .15s, border-color .15s, color .15s;
+}
+.play:hover { background: var(--signal); border-color: var(--signal); color: #1b2126; }
+.play svg { flex: none; }
+
+.featured { display: grid; gap: 28px; margin-bottom: 28px; }
+.featured .card { flex-direction: row; }
+.featured .shot { flex: 0 0 52%; aspect-ratio: auto; min-height: 290px; }
+.featured .info { padding: 32px 34px; gap: 16px; }
+.featured .foot { flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px 24px; }
+.featured .play { background: var(--paint); border-color: var(--paint); color: #1b2126; padding: 10px 26px; }
+.featured .play:hover { background: var(--signal); border-color: var(--signal); }
+.featured .card h3 { font-weight: 800; font-size: clamp(28px, 3.6vw, 40px); line-height: 1.05; }
+.featured .nums dd { font-size: 32px; }
+.featured .card:nth-child(even) .shot { order: 2; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr)); gap: 28px; }
+@media (max-width: 760px) {
+  .featured .card { flex-direction: column; }
+  .featured .shot { flex: none; aspect-ratio: 16 / 9; min-height: 0; }
+  .featured .card:nth-child(even) .shot { order: 0; }
+}
+
+/* about + contact */
+.about { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 24px 56px; }
+.about p { margin: 0 0 14px; max-width: 60ch; }
+.facts { margin: 0; display: grid; gap: 0; align-content: start; }
+.facts div { display: flex; justify-content: space-between; gap: 16px; padding: 10px 0; border-top: 1px solid #77818a; }
+.facts dt { color: var(--dim); font-size: 14px; letter-spacing: .08em; text-transform: uppercase; }
+.facts dd { margin: 0; font-weight: 600; text-align: right; }
+.contact { padding-bottom: clamp(40px, 7vw, 84px); }
+.contact p { margin: 0 0 20px; max-width: 60ch; font-size: 20px; }
+footer { background: var(--boot); color: var(--dim); font-family: var(--mono); font-size: 12px; padding: 18px 0; }
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; }
+
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+
+<header class="plating">
+  <div class="wrap">
+    <div class="bar">
+      <a class="mark" href="#top" id="top">GH</a>
+      <nav aria-label="Sections">
+        <a href="#work">Work</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+    <div class="hero">
+      <div class="hull-no">Roblox programmer &middot; ID 10243369233</div>
+      <h1>GreyHull</h1>
+      <div class="hero-row">
+        <div class="porthole"><img src="img/avatar.png" alt="GreyHull's Roblox avatar: a grey character in a black cap" width="112" height="112"></div>
+        <p class="lede">I program Roblox games that people come back to. Ten so far, across nine studios.</p>
+      </div>
+      <div class="btns">
+        <a class="btn" href="#work">See the games</a>
+        <a class="btn ghost" href="https://www.roblox.com/users/10243369233/profile">Roblox profile</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="boot" role="presentation"></div>
+<div class="below">
+  <div class="wrap">
+    <dl class="totals">
+      <div><dt>Total visits</dt><dd id="t-visits">159.3M</dd></div>
+      <div><dt>Games</dt><dd id="t-games">10</dd></div>
+      <div><dt>Likes on the top four</dt><dd id="t-likes">251.4K</dd></div>
+      <div><dt>Most players at once</dt><dd id="t-top">45K+</dd></div>
+    </dl>
+    <p class="asof">Visits and likes from Roblox, <span id="asof">28 Dec 2026</span>. Peak players are third-party tracker estimates.</p>
+  </div>
+</div>
+
+<main>
+  <section id="work">
+    <div class="wrap">
+      <h2>The games</h2>
+      <p class="sub">Every game here is one I programmed, solo or as part of a team. Largest first.</p>
+      <div class="featured" id="featured"></div>
+      <div class="grid" id="grid"></div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="wrap">
+      <h2>About</h2>
+      <div class="about">
+        <div>
+          <p>I'm GreyHull, a Roblox programmer. I work with studios of all sizes, mostly on round-based action games, party games and incremental simulators.</p>
+          <p>I've shipped games with <a href="https://www.roblox.com/users/422797741/profile">Neil</a>, <a href="https://www.dobigstudios.com/">Do Big Studios</a>, <a href="https://www.roblox.com/users/7602965686/profile">Aviral</a>, <a href="https://www.roblox.com/users/3098505264/profile">Hardrock</a> and <a href="https://www.roblox.com/users/653513554/profile">Vuz</a>.</p>
+          <p>The ten games on this page have been played more than 159 million times between them. Volley Bomb is the largest, with 83 million visits since November 2026.</p>
+        </div>
+        <dl class="facts">
+          <div><dt>Platform</dt><dd>Roblox</dd></div>
+          <div><dt>Username</dt><dd>GreyHull</dd></div>
+          <div><dt>Genres</dt><dd>Action, party, simulators</dd></div>
+          <div><dt>Role</dt><dd>Programmer</dd></div>
+          <div><dt>Studios worked with</dt><dd>9</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <div class="wrap">
+      <h2>Contact</h2>
+      <p>Working on a Roblox game and need a hand? Message me on Discord. That's where I reply fastest.</p>
+      <div class="btns">
+        <a class="btn" href="https://discord.com/users/1455847880425214077">Message me on Discord</a>
+        <a class="btn ghost" href="https://www.roblox.com/users/10243369233/profile">Roblox profile</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>GreyHull</span>
+    <span>Game art and names belong to their studios.</span>
+  </div>
+</footer>
+
+<script src="games.js"></script>
+<script>
+(function () {
+  var games = window.GAMES || [];
+  function short(n) {
+    if (n >= 1e6) return (n / 1e6).toFixed(1) + "M";
+    if (n >= 1e3) return (n / 1e3).toFixed(1) + "K";
+    return String(n);
+  }
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text != null) e.textContent = text;
+    return e;
+  }
+  function stat(dl, value, label) {
+    var d = el("div");
+    d.appendChild(el("dt", "", label));
+    d.appendChild(el("dd", "", value));
+    dl.appendChild(d);
+  }
+  function card(g) {
+    var c = el("article", "card");
+    var shot = el("div", "shot" + (g.img ? "" : " blank"));
+    if (g.img) {
+      var im = el("img");
+      im.src = g.img; im.alt = g.name + " thumbnail"; im.loading = "lazy";
+      shot.appendChild(im);
+    } else {
+      shot.appendChild(el("span", "", "In development"));
+    }
+    c.appendChild(shot);
+    var info = el("div", "info");
+    info.appendChild(el("h3", "", g.name));
+    var meta = [g.studio, g.genre];
+    if (g.released) meta.push(g.released);
+    info.appendChild(el("p", "meta", meta.join(" \u00b7 ")));
+    if (g.role) info.appendChild(el("span", "role", g.role));
+    if (g.team && g.team.length) {
+      var t = el("p", "team", "With ");
+      g.team.forEach(function (n, i) {
+        if (i) t.appendChild(document.createTextNode(i === g.team.length - 1 ? " and " : ", "));
+        var u = (window.PEOPLE || {})[n];
+        if (u) { var l = el("a", "", n); l.href = u; t.appendChild(l); }
+        else t.appendChild(document.createTextNode(n));
+      });
+      info.appendChild(t);
+    }
+    if (g.notes) {
+      var np = el("p", "notes"), people = window.PEOPLE || {}, rest = g.notes;
+      while (rest) {
+        var hit = null, at = -1;
+        Object.keys(people).forEach(function (k) {
+          var i = rest.indexOf(k);
+          if (i >= 0 && (at < 0 || i < at)) { at = i; hit = k; }
+        });
+        if (!hit) { np.appendChild(document.createTextNode(rest)); break; }
+        np.appendChild(document.createTextNode(rest.slice(0, at)));
+        var nl = el("a", "", hit); nl.href = people[hit]; np.appendChild(nl);
+        rest = rest.slice(at + hit.length);
+      }
+      info.appendChild(np);
+    }
+    info.appendChild(el("p", "pitch", g.pitch));
+    var foot = el("div", "foot");
+    if (!g.inDev) {
+      var dl = el("dl", "nums");
+      stat(dl, short(g.visits), "visits");
+      if (g.peak) stat(dl, g.peak, "peak players");
+      if (g.featured && g.likes) stat(dl, short(g.likes), "likes");
+      foot.appendChild(dl);
+    }
+    var a = el("a", "play", g.inDev ? "View on Roblox" : "Play on Roblox");
+    a.href = g.url;
+    a.insertAdjacentHTML("beforeend", '<svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 2h8v8M12 2 2 12"/></svg>');
+    foot.appendChild(a);
+    info.appendChild(foot);
+    c.appendChild(info);
+    return c;
+  }
+  var feat = document.getElementById("featured"), grid = document.getElementById("grid");
+  var total = 0, likes = 0, top = 0;
+  games.forEach(function (g) {
+    (g.featured ? feat : grid).appendChild(card(g));
+    total += g.visits || 0;
+    if (g.featured) likes += g.likes || 0;
+    top = Math.max(top, g.visits || 0);
+  });
+  if (games.length) {
+    document.getElementById("t-visits").textContent = short(total);
+    document.getElementById("t-games").textContent = games.length;
+    document.getElementById("t-likes").textContent = short(likes);
+    if (window.TOP_PEAK) document.getElementById("t-top").textContent = window.TOP_PEAK;
+  }
+  if (window.STATS_DATE) document.getElementById("asof").textContent = window.STATS_DATE;
+})();
+</script>
+</body>
+</html>
